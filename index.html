@@ -116,13 +116,128 @@ textarea{display:block;width:100%;min-height:75px;padding:12px;margin-top:6px;bo
     <button class="btn alt" id="closeScore">Close</button>
   </p>
 </dialog><script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script>
-const $=x=>document.getElementById(x);let s={r:0,w:0,b:0,e:0};
-function draw(){let ov=Math.floor(s.b/6)+'.'+s.b%6;$('score').innerHTML=s.r+'/'+s.w+' <small>('+ov+' ov)</small>';$('runs').textContent=s.r;$('wkts').textContent=s.w;$('overs').textContent=ov;$('extras').textContent=s.e;$('crr').textContent=s.b?(s.r/(s.b/6)).toFixed(2):'0.00'}
-$('setup').onclick=()=>$('streamDialog').showModal();$('closeStream').onclick=()=>$('streamDialog').close();$('scoreControl').onclick=()=>$('scoreDialog').showModal();$('closeScore').onclick=()=>$('scoreDialog').close();
-$('saveStream').onclick=()=>{let u=$('streamUrl').value.trim();$('status').textContent=$('matchStatus').value;if(u){let v=$('player');$('placeholder').style.display='none';v.style.display='block';if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=u;else if(window.Hls&&Hls.isSupported()){let h=new Hls();h.loadSource(u);h.attachMedia(v)}else alert('HLS playback is not supported in this browser.');$('streamStatus').textContent='Playback URL added'}$('streamDialog').close()};
-document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{if(s.w<10&&s.b<120){s.r+=+b.dataset.run;s.b++;draw()}});
-$('wicket').onclick=()=>{if(s.w<10&&s.b<120){s.w++;s.b++;draw()}};$('reset').onclick=()=>{s={r:0,w:0,b:0,e:0};draw()};draw();
+const $=x=>document.getElementById(x);let liveScore = {
+  battingTeam: "",
+  bowlingTeam: "",
+  striker: "",
+  nonStriker: "",
+  bowler: "",
+  events: []
+};
 
+function calculateScore() {
+  let runs = 0, wickets = 0, balls = 0;
+
+  liveScore.events.forEach(event => {
+    runs += event.runs || 0;
+    if (event.wicket) wickets++;
+    if (event.legal) balls++;
+  });
+
+  return {runs, wickets, balls};
+}
+
+function drawLiveScore() {
+  const score = calculateScore();
+  const overs = Math.floor(score.balls / 6) + "." + (score.balls % 6);
+
+  $("liveScoreDisplay").textContent =
+    score.runs + "/" + score.wickets;
+
+  $("liveOversDisplay").textContent = overs + " overs";
+}
+
+async function saveLiveScore() {
+  const pin = $("scorePin").value.trim();
+
+  liveScore.battingTeam = $("battingTeamInput").value.trim();
+  liveScore.bowlingTeam = $("bowlingTeamInput").value.trim();
+  liveScore.striker = $("strikerInput").value.trim();
+  liveScore.nonStriker = $("nonStrikerInput").value.trim();
+  liveScore.bowler = $("bowlerInput").value.trim();
+
+  if (!pin || !liveScore.battingTeam || !liveScore.bowlingTeam) {
+    $("scoreSaveStatus").textContent =
+      "Enter PIN and both team names first.";
+    return;
+  }
+
+  try {
+    await fetch(UPDATE_API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "SAVE_SCORE",
+        pin: pin,
+        score: liveScore
+      })
+    });
+
+    $("scoreSaveStatus").textContent =
+      "Update sent. Check the public scoreboard shortly.";
+  } catch (error) {
+    $("scoreSaveStatus").textContent =
+      "Network problem. Please try again.";
+  }
+}
+
+document.querySelectorAll("[data-live-run]").forEach(button => {
+  button.onclick = async () => {
+    const score = calculateScore();
+
+    if (score.balls >= 120 || score.wickets >= 10) {
+      $("scoreSaveStatus").textContent =
+        "Innings limit reached.";
+      return;
+    }
+
+    liveScore.events.push({
+      runs: Number(button.dataset.liveRun),
+      wicket: false,
+      legal: true,
+      kind: "RUN"
+    });
+
+    drawLiveScore();
+    await saveLiveScore();
+  };
+});
+
+$("liveWicket").onclick = async () => {
+  const score = calculateScore();
+
+  if (score.balls >= 120 || score.wickets >= 10) {
+    $("scoreSaveStatus").textContent =
+      "Innings limit reached.";
+    return;
+  }
+
+  liveScore.events.push({
+    runs: 0,
+    wicket: true,
+    legal: true,
+    kind: "WICKET"
+  });
+
+  drawLiveScore();
+  await saveLiveScore();
+};
+
+$("undoBall").onclick = async () => {
+  if (liveScore.events.length === 0) {
+    $("scoreSaveStatus").textContent = "No ball to undo.";
+    return;
+  }
+
+  liveScore.events.pop();
+  drawLiveScore();
+  await saveLiveScore();
+};
+
+drawLiveScore();
 
 // SHARED MATCH UPDATES: connect this website to the Google Apps Script web app.
 const UPDATE_API_URL = "https://script.google.com/macros/s/AKfycbywbApryAc-KZ0nrJte37iWvCFKL7lshBWldYyyz9MlGeCmO4z0CY65ohzRztIYrS8D/exec";
