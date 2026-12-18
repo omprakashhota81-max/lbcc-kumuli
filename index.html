@@ -67,7 +67,55 @@ textarea{display:block;width:100%;min-height:75px;padding:12px;margin-top:6px;bo
 <p class="hint" id="updateMessage" aria-live="polite"></p></form></dialog>
 <dialog id="streamDialog"><h3>Live stream setup</h3><p class="hint">Paste a public HLS playback URL ending in .m3u8. A camera alone cannot broadcast to internet viewers; it needs an encoder and streaming server/provider. Never paste a private stream key.</p><label>HLS playback URL<input id="streamUrl" type="url" placeholder="https://provider.example/live/playlist.m3u8"></label><label>Match status<select id="matchStatus"><option>UPCOMING</option><option>LIVE</option><option>INNINGS BREAK</option><option>COMPLETED</option></select></label><button class="btn" id="saveStream">Save settings</button> <button class="btn alt" id="closeStream">Close</button></dialog>
 <dialog id="scoreDialog"><h3>Scorekeeper demo</h3><p class="hint">Local demonstration only; changes are not shared with other viewers.</p><div class="stats"><button class="btn alt" data-run="0">+0</button><button class="btn alt" data-run="1">+1</button><button class="btn alt" data-run="2">+2</button><button class="btn alt" data-run="3">+3</button><button class="btn alt" data-run="4">+4</button><button class="btn alt" data-run="6">+6</button><button class="btn alt" id="wicket">Wicket</button><button class="btn alt" id="reset">Reset</button></div><p><button class="btn alt" id="closeScore">Close</button></p></dialog>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script>
+<dialog id="scoreDialog">
+  <h3>LBCC Live Scorekeeper</h3>
+
+  <label>Club update PIN
+    <input id="scorePin" type="password" required>
+  </label>
+
+  <label>Batting team
+    <input id="battingTeamInput" placeholder="Batting team">
+  </label>
+
+  <label>Bowling team
+    <input id="bowlingTeamInput" placeholder="Bowling team">
+  </label>
+
+  <label>Striker
+    <input id="strikerInput" placeholder="Striker name">
+  </label>
+
+  <label>Non-striker
+    <input id="nonStrikerInput" placeholder="Non-striker name">
+  </label>
+
+  <label>Bowler
+    <input id="bowlerInput" placeholder="Bowler name">
+  </label>
+
+  <div class="card pad">
+    <div class="muted">CURRENT SCORE</div>
+    <div class="score" id="liveScoreDisplay">0/0</div>
+    <div id="liveOversDisplay">0.0 overs</div>
+    <p id="scoreSaveStatus" class="hint">Ready to start</p>
+  </div>
+
+  <div class="stats">
+    <button class="btn alt" data-live-run="0">0</button>
+    <button class="btn alt" data-live-run="1">1</button>
+    <button class="btn alt" data-live-run="2">2</button>
+    <button class="btn alt" data-live-run="3">3</button>
+    <button class="btn alt" data-live-run="4">4</button>
+    <button class="btn alt" data-live-run="6">6</button>
+    <button class="btn alt" id="liveWicket">WICKET</button>
+    <button class="btn alt" id="undoBall">UNDO</button>
+  </div>
+
+  <p>
+    <button class="btn alt" id="closeScore">Close</button>
+  </p>
+</dialog><script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script>
 const $=x=>document.getElementById(x);let s={r:0,w:0,b:0,e:0};
 function draw(){let ov=Math.floor(s.b/6)+'.'+s.b%6;$('score').innerHTML=s.r+'/'+s.w+' <small>('+ov+' ov)</small>';$('runs').textContent=s.r;$('wkts').textContent=s.w;$('overs').textContent=ov;$('extras').textContent=s.e;$('crr').textContent=s.b?(s.r/(s.b/6)).toFixed(2):'0.00'}
 $('setup').onclick=()=>$('streamDialog').showModal();$('closeStream').onclick=()=>$('streamDialog').close();$('scoreControl').onclick=()=>$('scoreDialog').showModal();$('closeScore').onclick=()=>$('scoreDialog').close();
@@ -121,4 +169,6 @@ $("updateForm").addEventListener("submit",async e=>{
 });
 loadSharedUpdates();
 setInterval(loadSharedUpdates,30000);
-</script></body></html>
+</script>
+
+</body></html>
