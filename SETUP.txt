@@ -1,0 +1,33 @@
+LBCC KUMULI — ACTIVATE SHARED MOBILE MATCH UPDATES
+
+WHAT THIS ADDS
+- Club members can publish match date, time, teams, status and an announcement from a phone.
+- Everyone visiting the website sees the published schedule and scrolling ticker.
+- The website checks for new updates every 30 seconds.
+- Updates require the club PIN. Do not share the PIN publicly.
+
+ONE-TIME SETUP (club organiser)
+1. Sign in to a Google account and open https://script.google.com/
+2. Click New project. Rename it "LBCC Kumuli Match Updates".
+3. Open the Code.gs file in this ZIP, copy all its contents, and paste them into the Apps Script editor. Save.
+4. In Apps Script, open Project Settings (gear icon) → Script Properties → Add script property:
+      Property: LBCC_UPDATE_PIN
+      Value: choose a private PIN and share it only with trusted club update volunteers.
+   Save the property. Never put the PIN in the website source.
+5. Click Deploy → New deployment → select type "Web app".
+   Execute as: Me
+   Who has access: Anyone
+   Click Deploy and approve Google's permission prompt.
+6. Copy the Web app URL ending in /exec.
+7. In index.html, find this line near the end:
+      const UPDATE_API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+   Replace the text inside the quotes with your /exec URL. Keep the quotes.
+8. Upload the updated index.html, Code.gs (not needed on the website), SETUP.txt, icon.svg and manifest.webmanifest to your website host. The Apps Script code stays in Google Apps Script.
+9. Test: open your published website on a phone, tap "Update match", enter a fixture and the private PIN, then publish. Open the site in another phone/browser to check the ticker and schedule.
+
+IMPORTANT
+- "Anyone" access is needed so the public website can read the schedule without signing in. Only people who know the private PIN can publish updates.
+- This is intended for trusted club organisers/volunteers, not unrestricted public editing. If the PIN is shared too widely, change it in Script Properties.
+- To change the Apps Script code later, deploy a new version: Deploy → Manage deployments → Edit → New version → Deploy.
+- This is a simple club schedule/announcement system, not a ball-by-ball scoring database or a live video broadcaster.
+- Browser/network restrictions can occasionally delay a refresh; visitors can reload the page.

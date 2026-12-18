@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b16">
+<meta name="description" content="LBCC Kumuli Cricket Tournament: live video coverage, scores, fixtures, teams and updates.">
+<meta name="keywords" content="LBCC Kumuli, Kumuli cricket, LBCC cricket live, cricket tournament">
+<title>LBCC Kumuli Cricket | Live Coverage</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#071b16;--panel:#102820;--line:#285044;--lime:#b7f34a;--muted:#a8bdb4;--white:#f5fbf7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,Arial,sans-serif}
+.wrap{width:min(1080px,92%);margin:auto}header{position:sticky;top:0;background:#071b16ed;border-bottom:1px solid var(--line);z-index:5}
+nav{height:66px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.5px}.brand b{background:var(--lime);color:#071b16;padding:12px;border-radius:12px;margin-right:9px}
+nav a{color:#d4e3dc;text-decoration:none;margin-left:17px;font-size:13px;font-weight:700}
+.hero{padding:48px 0 35px;background:radial-gradient(ellipse at 80% 0,#245039,transparent 50%)}
+.kicker{color:var(--lime);font-size:11px;letter-spacing:2px;font-weight:900}.hero h1{font-size:clamp(36px,7vw,66px);line-height:.98;margin:12px 0;letter-spacing:-2px}
+.hero h1 span{color:var(--lime)}.hero p{max-width:620px;color:#c2d4cb;line-height:1.6}.btn{display:inline-block;padding:12px 17px;border-radius:11px;background:var(--lime);color:#071b16;text-decoration:none;font-weight:900;border:0;cursor:pointer}.btn.alt{background:#17372c;color:white;border:1px solid var(--line);margin-left:7px}
+main{padding:20px 0 55px}.head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 13px}.head h2{font-size:21px;margin:0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:15px}.card{background:linear-gradient(145deg,#102820,#0b211a);border:1px solid var(--line);border-radius:17px;overflow:hidden}.bar{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.live{color:#ff827b;font-size:11px;font-weight:900;letter-spacing:1px}
+.video{aspect-ratio:16/9;background:#020806;display:grid;place-items:center;text-align:center;padding:20px}.video video{width:100%;height:100%;object-fit:contain}.play{font-size:24px;background:var(--lime);color:#071b16;width:55px;height:55px;border-radius:50%;display:grid;place-items:center;margin:auto auto 12px}.video strong{display:block}.video p{font-size:12px;color:var(--muted);max-width:330px;line-height:1.5}
+.pad{padding:17px}.team{font-weight:900}.score{font-size:43px;font-weight:1000;margin:10px 0}.score small{font-size:18px;color:var(--muted)}.meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px}.meta b{color:white}.versus{display:flex;justify-content:space-between;align-items:center;margin:18px 0;padding-top:15px;border-top:1px solid var(--line);font-size:13px;font-weight:800}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{padding:12px;background:#091e17;border:1px solid var(--line);border-radius:11px}.stat b{display:block;font-size:19px}.stat span{font-size:9px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}.fixture{padding:14px 0;border-bottom:1px solid var(--line)}.fixture:last-child{border:0}.fixture b{display:block;margin-top:5px;font-size:13px}.tag{font-size:10px;color:var(--lime)}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:11px 6px;border-bottom:1px solid var(--line)}th{font-size:10px;color:var(--muted)}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.gallery div{background:#15352b;border:1px dashed #416756;border-radius:12px;padding:22px 8px;text-align:center;color:#c7d9d0;font-size:12px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:11px}
+dialog{background:#102820;color:white;border:1px solid var(--line);border-radius:16px;width:min(480px,92vw);padding:18px}dialog::backdrop{background:#000b}label{display:block;font-size:12px;color:#c5d8ce;margin:13px 0}input,select{display:block;width:100%;padding:12px;margin-top:6px;border-radius:9px;border:1px solid var(--line);background:#071b16;color:white}.hint{font-size:11px;color:var(--muted);line-height:1.5}
+@media(max-width:720px){nav a{display:none}.grid,.cols{grid-template-columns:1fr}.hero{padding-top:34px}.head{align-items:flex-start;gap:10px;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr 1fr}}
+ 
+.ticker{display:flex;align-items:center;gap:12px;background:#b7f34a;color:#071b16;padding:9px max(4%,calc((100% - 1080px)/2));font-size:12px;font-weight:800;overflow:hidden}
+.ticker strong{white-space:nowrap;font-size:10px;letter-spacing:1px}.ticker-window{overflow:hidden;white-space:nowrap;flex:1}
+#tickerText{display:inline-block;min-width:100%;animation:scrollnews 24s linear infinite}
+@keyframes scrollnews{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.match-row{padding:13px 0;border-bottom:1px solid var(--line)}.match-row:last-child{border:0}
+.match-row b{display:block;margin:5px 0}.match-row .tag{display:inline-block;margin-right:8px}
+.status-pill{font-size:10px;border:1px solid var(--line);border-radius:20px;padding:4px 8px;color:var(--lime)}
+textarea{display:block;width:100%;min-height:75px;padding:12px;margin-top:6px;border-radius:9px;border:1px solid var(--line);background:#071b16;color:white;font:inherit}
+@media(max-width:720px){.ticker{padding:9px 4%;}.ticker strong{font-size:9px}}
+</style></head><body>
+<header><div class="wrap"><nav><div class="brand"><b>LBCC</b> LBCC KUMULI</div><div><a href="#live">LIVE</a><a href="#fixtures">FIXTURES</a><a href="#points">POINTS TABLE</a><a href="#teams">TEAMS</a></div></nav></div></header>
+<div class="ticker" aria-label="Latest match announcements"><strong>LBCC UPDATES</strong><div class="ticker-window"><div id="tickerText">Loading latest match updates…</div></div></div>
+<section class="hero"><div class="wrap"><div class="kicker">THE VILLAGE · THE GAME · THE PRIDE</div><h1>LBCC KUMULI<br><span>CRICKET LIVE.</span></h1><p>Follow every boundary, wicket and match update from the LBCC Kumuli Cricket Tournament. Live coverage, scores, fixtures and team updates — made for your phone.</p><a class="btn" href="#live">▶ Watch live</a><a class="btn alt" href="#fixtures">Fixtures ↓</a><p class="muted">📍 Kumuli &nbsp; · &nbsp; 🏏 Village Cricket &nbsp; · &nbsp; 📅 20 December 2026*</p></div></section>
+<main class="wrap">
+<div class="head" id="live"><div><h2>Match centre</h2><div class="muted">Live video and score updates in one place.</div></div><div><button class="btn alt" id="updateOpen">＋ Update match</button> <button class="btn alt" id="setup">⚙ Stream setup</button></div></div>
+<div class="grid">
+<section class="card"><div class="bar"><span class="live">● LIVE COVERAGE</span><span class="muted" id="streamStatus">Stream not connected</span></div>
+<div class="video" id="placeholder"><div><div class="play">▶</div><strong>Live match video will appear here</strong><p>Organiser must connect the camera stream before viewers can watch. Check back when the match begins.</p></div></div>
+<video id="player" controls playsinline style="display:none;width:100%;aspect-ratio:16/9;background:#000"></video>
+<div class="pad"><div class="muted">LIVE STREAM PLAYER · FULL-SCREEN SUPPORTED</div><p class="hint">Connect your camera/phone to a streaming provider or media server, then paste its public HLS playback URL in Stream setup.</p></div></section>
+<section class="card"><div class="pad"><div class="muted">CURRENT MATCH · SCOREBOARD</div><div class="team" id="batting">LBCC Kumuli XI</div><div class="score" id="score">0/0 <small>(0.0 ov)</small></div>
+<div class="meta"><span>CRR <b id="crr">0.00</b></span><span>Target <b>—</b></span><span id="status">UPCOMING</span></div>
+<div class="versus"><span id="teamA">LBCC Kumuli XI</span><span class="muted">VS</span><span id="teamB">Opponent XI</span></div>
+<div class="stats"><div class="stat"><b id="overs">0.0</b><span>OVERS</span></div><div class="stat"><b id="wkts">0</b><span>WICKETS</span></div><div class="stat"><b id="runs">0</b><span>RUNS</span></div><div class="stat"><b id="extras">0</b><span>EXTRAS</span></div></div>
+<button class="btn alt" style="width:100%;margin-top:14px" id="scoreControl">Scorekeeper demo controls</button><p class="hint">Demo scoring changes this browser only. Shared live scores need a database/backend.</p></div></section></div>
+<div class="cols"><section id="fixtures"><div class="head"><h2>Daily match schedule</h2><span class="muted">Updates refresh automatically</span></div><div class="card pad" id="fixtureList"><p class="muted">Loading schedule…</p></div></section>
+<section id="points"><div class="head"><h2>Points table</h2></div><div class="card pad"><table><tr><th>TEAM</th><th>PLAYED</th><th>WON</th><th>PTS</th></tr><tr><td>LBCC Kumuli XI</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Opponent XI</td><td>0</td><td>0</td><td>0</td></tr></table></div></section></div>
+<section id="teams"><div class="head"><h2>Teams</h2></div><div class="card pad cols"><div><b>LBCC Kumuli XI</b><p class="muted">Squad details to be added.</p></div><div><b>Opponent XI</b><p class="muted">Team name to be confirmed.</p></div></div></section>
+<section><div class="head"><h2>Photo & highlights</h2></div><div class="gallery"><div>📸<br>Opening ceremony</div><div>🏏<br>Match action</div><div>🏆<br>Winners & awards</div></div></section>
+</main><footer><div class="wrap">© 2026 LBCC Kumuli Cricket Tournament · Community tournament website</div></footer>
+<dialog id="updateDialog"><h3>Post a match update</h3>
+<p class="hint">Authorised club members can use this form from a mobile phone. Published updates appear on the public website and scrolling ticker.</p>
+<form id="updateForm">
+<label>Match date<input id="uDate" type="date" required></label>
+<label>Match time<input id="uTime" type="time" required></label>
+<label>Team 1<input id="uTeamA" maxlength="50" placeholder="LBCC Kumuli XI" required></label>
+<label>Team 2<input id="uTeamB" maxlength="50" placeholder="Opponent XI" required></label>
+<label>Match status<select id="uStatus"><option>UPCOMING</option><option>LIVE</option><option>COMPLETED</option><option>POSTPONED</option></select></label>
+<label>Announcement (optional)<textarea id="uNote" maxlength="220" placeholder="Example: Today's match starts at 3:30 PM."></textarea></label>
+<label>Club update PIN<input id="uPin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+<button class="btn" type="submit" id="publishUpdate">Publish update</button> <button class="btn alt" type="button" id="closeUpdate">Close</button>
+<p class="hint" id="updateMessage" aria-live="polite"></p></form></dialog>
+<dialog id="streamDialog"><h3>Live stream setup</h3><p class="hint">Paste a public HLS playback URL ending in .m3u8. A camera alone cannot broadcast to internet viewers; it needs an encoder and streaming server/provider. Never paste a private stream key.</p><label>HLS playback URL<input id="streamUrl" type="url" placeholder="https://provider.example/live/playlist.m3u8"></label><label>Match status<select id="matchStatus"><option>UPCOMING</option><option>LIVE</option><option>INNINGS BREAK</option><option>COMPLETED</option></select></label><button class="btn" id="saveStream">Save settings</button> <button class="btn alt" id="closeStream">Close</button></dialog>
+<dialog id="scoreDialog"><h3>Scorekeeper demo</h3><p class="hint">Local demonstration only; changes are not shared with other viewers.</p><div class="stats"><button class="btn alt" data-run="0">+0</button><button class="btn alt" data-run="1">+1</button><button class="btn alt" data-run="2">+2</button><button class="btn alt" data-run="3">+3</button><button class="btn alt" data-run="4">+4</button><button class="btn alt" data-run="6">+6</button><button class="btn alt" id="wicket">Wicket</button><button class="btn alt" id="reset">Reset</button></div><p><button class="btn alt" id="closeScore">Close</button></p></dialog>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script>
+const $=x=>document.getElementById(x);let s={r:0,w:0,b:0,e:0};
+function draw(){let ov=Math.floor(s.b/6)+'.'+s.b%6;$('score').innerHTML=s.r+'/'+s.w+' <small>('+ov+' ov)</small>';$('runs').textContent=s.r;$('wkts').textContent=s.w;$('overs').textContent=ov;$('extras').textContent=s.e;$('crr').textContent=s.b?(s.r/(s.b/6)).toFixed(2):'0.00'}
+$('setup').onclick=()=>$('streamDialog').showModal();$('closeStream').onclick=()=>$('streamDialog').close();$('scoreControl').onclick=()=>$('scoreDialog').showModal();$('closeScore').onclick=()=>$('scoreDialog').close();
+$('saveStream').onclick=()=>{let u=$('streamUrl').value.trim();$('status').textContent=$('matchStatus').value;if(u){let v=$('player');$('placeholder').style.display='none';v.style.display='block';if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=u;else if(window.Hls&&Hls.isSupported()){let h=new Hls();h.loadSource(u);h.attachMedia(v)}else alert('HLS playback is not supported in this browser.');$('streamStatus').textContent='Playback URL added'}$('streamDialog').close()};
+document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{if(s.w<10&&s.b<120){s.r+=+b.dataset.run;s.b++;draw()}});
+$('wicket').onclick=()=>{if(s.w<10&&s.b<120){s.w++;s.b++;draw()}};$('reset').onclick=()=>{s={r:0,w:0,b:0,e:0};draw()};draw();
+
+
+// SHARED MATCH UPDATES: connect this website to the Google Apps Script web app.
+const UPDATE_API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const fixtureList = $("fixtureList");
+function safeText(value){return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderSharedUpdates(data){
+  const matches = Array.isArray(data.matches) ? data.matches : [];
+  fixtureList.innerHTML = matches.length ? matches.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(m=>
+    `<div class="match-row"><span class="tag">${safeText(m.date)} · ${safeText(m.time)}</span><span class="status-pill">${safeText(m.status)}</span><b>${safeText(m.teamA)} vs ${safeText(m.teamB)}</b>${m.note?`<div class="muted">${safeText(m.note)}</div>`:""}</div>`
+  ).join("") : '<p class="muted">No match schedule published yet. Club updates will appear here.</p>';
+  const latest = matches[matches.length-1];
+  $("tickerText").textContent = latest ? `${latest.date} ${latest.time} · ${latest.teamA} vs ${latest.teamB} · ${latest.status}${latest.note?" · "+latest.note:""}   ✦   ` : "No announcements yet. Check back for the latest LBCC Kumuli match schedule.";
+  if(latest){$("teamA").textContent=latest.teamA;$("teamB").textContent=latest.teamB;$("status").textContent=latest.status;}
+}
+function loadSharedUpdates(){
+  if(UPDATE_API_URL.startsWith("PASTE_")) {
+    fixtureList.innerHTML='<p class="muted">Shared schedule is not connected yet. Follow SETUP.txt to activate mobile updates.</p>';
+    $("tickerText").textContent="LBCC Kumuli Cricket Club · Match schedule will appear here after the club update system is connected.";
+    return;
+  }
+  const cb="lbccCallback"+Date.now();
+  window[cb]=data=>{renderSharedUpdates(data);delete window[cb];};
+  const script=document.createElement("script");
+  script.src=UPDATE_API_URL+"?callback="+cb+"&t="+Date.now();
+  script.onerror=()=>{fixtureList.innerHTML='<p class="muted">Could not load updates. Please refresh later.</p>';};
+  document.body.appendChild(script);
+  setTimeout(()=>{delete window[cb];script.remove();},10000);
+}
+$("updateOpen").onclick=()=>{$("updateDialog").showModal();};
+$("closeUpdate").onclick=()=>{$("updateDialog").close();};
+$("updateForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(UPDATE_API_URL.startsWith("PASTE_")){$("updateMessage").textContent="The club must connect the update service first. See SETUP.txt.";return;}
+  const payload={date:$("uDate").value,time:$("uTime").value,teamA:$("uTeamA").value.trim(),teamB:$("uTeamB").value.trim(),status:$("uStatus").value,note:$("uNote").value.trim(),pin:$("uPin").value};
+  $("publishUpdate").disabled=true;$("updateMessage").textContent="Sending update…";
+  try{
+    await fetch(UPDATE_API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    $("updateMessage").textContent="Update submitted. Refreshing the public schedule…";
+    setTimeout(loadSharedUpdates,1800);
+    setTimeout(()=>$("updateDialog").close(),2600);
+    e.target.reset();
+  }catch(err){$("updateMessage").textContent="Could not submit. Check your internet connection and try again.";}
+  finally{$("publishUpdate").disabled=false;}
+});
+loadSharedUpdates();
+setInterval(loadSharedUpdates,30000);
+</script></body></html>
