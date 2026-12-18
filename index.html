@@ -77,7 +77,7 @@ $('wicket').onclick=()=>{if(s.w<10&&s.b<120){s.w++;s.b++;draw()}};$('reset').onc
 
 
 // SHARED MATCH UPDATES: connect this website to the Google Apps Script web app.
-const UPDATE_API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const UPDATE_API_URL = "https://script.google.com/macros/s/AKfycbywbApryAc-KZ0nrJte37iWvCFKL7lshBWldYyyz9MlGeCmO4z0CY65ohzRztIYrS8D/exec";
 const fixtureList = $("fixtureList");
 function safeText(value){return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderSharedUpdates(data){
